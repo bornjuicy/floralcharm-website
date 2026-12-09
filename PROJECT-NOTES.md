@@ -23,10 +23,12 @@ E. Update THIS file only on the `project-notes` branch (push it): the waiting li
    merged, BLOCKED with the reason), and 1 to 3 dated Memory lines.
 
 ## Waiting for Nicol's yes (the project keeps this list current; Juno merges after her yes)
-(none: PR #1 merged 9 Dec)
+- bornjuicy-website #2 (JOB 2): nothing visible; cans picture loads a bit faster.
+- floralcharm-website #2 (JOB 2): nothing visible; two pictures load a bit faster.
 
 ## Questions for Juno (the project writes here; Juno answers here)
-(none yet)
+- 2026-12-09 JOB 2: images not referenced by any page (kept, not deleted). bornjuicy: assets/favicon.svg. floralcharm: f8f65fc26c2d.webp, 840e2d8b5042.webp, ded290a2bb14.webp, fc-product-1/3/4/5.jpg, fc-gallery-3/4/7/8/9/11.jpg, v-fresh-fridge.jpg, v-lily-garden.jpg, v-pink-dome.jpg (webp versions are used), fc-sprig.png, fc-favicon.png, fc-word.png. Delete or keep?
+- 2026-12-09: this cloud session can only push to claude/project-thread-d6kk8g, not project/jobN-... branches.
 
 ## Repos (same rules for both)
 - bornjuicy/bornjuicy-website -> https://bornjuicy.sg (Born Juicy juice bar)
@@ -46,8 +48,9 @@ E. Update THIS file only on the `project-notes` branch (push it): the waiting li
   1. Add tools/check-site.mjs (Node, no network, no new dependency beyond Node itself). It reads every .html file and reports: broken internal links and missing files; images without alt text; images over 300 KB; pages missing a <title> or meta description, or with duplicates across pages; JSON-LD blocks that do not parse as JSON; pages that exist but are not in sitemap.xml, and sitemap entries with no page; http:// links to our own domain.
   2. Run it and put the full report in the PR body (counts + the top items).
   3. Do not fix anything in this job. Only the tool file is added. The PR is safe to merge because tools/ is not linked from any page.
-- JOB 2: READY (JOB 1 is merged: branch from main). For unused images: do NOT delete them; list them under Questions for Juno. "Fix what the check found": fix only the items JOB 1 reported, smallest change each (alt text that describes the real picture, compress images with no visible change, add missing pages to sitemap.xml, fix broken links). Re-run the tool: before/after counts in the PR body.
+- JOB 2: PR OPEN (#2 in both repos, 9 Dec, waiting for Nicol's yes). Was READY (JOB 1 is merged: branch from main). For unused images: do NOT delete them; list them under Questions for Juno. "Fix what the check found": fix only the items JOB 1 reported, smallest change each (alt text that describes the real picture, compress images with no visible change, add missing pages to sitemap.xml, fix broken links). Re-run the tool: before/after counts in the PR body.
 - JOB 3: WAITING until 28 Dec 2026, floralcharm-website only. "Takashimaya over": remove the Takashimaya booth line and its Event JSON-LD (the event ends 27 Dec). Change nothing else.
 
 ## Memory (dated, newest last)
 2026-12-09 | setup | Juno made this branch; both sites already have Search Console verified and old Square URL redirects (keep them).
+2026-12-09 | JOB 2 | PR #2 both repos: compressed images over 300 KB (bj 1, fc 6), same pixels/look; check tool now 0 issues on both. No alt/sitemap/link fixes were needed.
