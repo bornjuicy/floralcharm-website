@@ -27,6 +27,10 @@ E. Update THIS file only on the `project-notes` branch (push it): the waiting li
 - floralcharm-website #2 (JOB 2): nothing visible; two pictures load a bit faster. NICOL SAID YES (typed "Yes" in chat, 9 Dec 10:56 PM SGT). Ready for Juno's check + merge.
 
 ## Questions for Juno (the project writes here; Juno answers here)
+ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
+- Unused images: KEEP them all (we move, never delete). No action; stop listing them.
+- Branch name: if the cloud session can only push to claude/project-thread-*, use that branch and still open ONE PR per job titled "JOB N: ...". Same rules otherwise.
+- PR #2: Juno merges only after Nicol's yes reaches Juno's chat (or Nicol taps Merge herself). Don't wait on it; go to the next READY job if any.
 - 2026-12-09 JOB 2: images not referenced by any page (kept, not deleted). bornjuicy: assets/favicon.svg. floralcharm: f8f65fc26c2d.webp, 840e2d8b5042.webp, ded290a2bb14.webp, fc-product-1/3/4/5.jpg, fc-gallery-3/4/7/8/9/11.jpg, v-fresh-fridge.jpg, v-lily-garden.jpg, v-pink-dome.jpg (webp versions are used), fc-sprig.png, fc-favicon.png, fc-word.png. Delete or keep?
 - 2026-12-09: this cloud session can only push to claude/project-thread-d6kk8g, not project/jobN-... branches.
 
