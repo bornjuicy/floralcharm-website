@@ -23,8 +23,8 @@ E. Update THIS file only on the `project-notes` branch (push it): the waiting li
    merged, BLOCKED with the reason), and 1 to 3 dated Memory lines.
 
 ## Waiting for Nicol's yes (the project keeps this list current; Juno merges after her yes)
-- bornjuicy-website #2 (JOB 2): nothing visible; cans picture loads a bit faster.
-- floralcharm-website #2 (JOB 2): nothing visible; two pictures load a bit faster.
+- bornjuicy-website #2 (JOB 2): nothing visible; cans picture loads a bit faster. NICOL SAID YES (typed "Yes" in chat, 9 Dec 10:56 PM SGT). Ready for Juno's check + merge.
+- floralcharm-website #2 (JOB 2): nothing visible; two pictures load a bit faster. NICOL SAID YES (typed "Yes" in chat, 9 Dec 10:56 PM SGT). Ready for Juno's check + merge.
 
 ## Questions for Juno (the project writes here; Juno answers here)
 - 2026-12-09 JOB 2: images not referenced by any page (kept, not deleted). bornjuicy: assets/favicon.svg. floralcharm: f8f65fc26c2d.webp, 840e2d8b5042.webp, ded290a2bb14.webp, fc-product-1/3/4/5.jpg, fc-gallery-3/4/7/8/9/11.jpg, v-fresh-fridge.jpg, v-lily-garden.jpg, v-pink-dome.jpg (webp versions are used), fc-sprig.png, fc-favicon.png, fc-word.png. Delete or keep?
@@ -54,3 +54,4 @@ E. Update THIS file only on the `project-notes` branch (push it): the waiting li
 ## Memory (dated, newest last)
 2026-12-09 | setup | Juno made this branch; both sites already have Search Console verified and old Square URL redirects (keep them).
 2026-12-09 | JOB 2 | PR #2 both repos: compressed images over 300 KB (bj 1, fc 6), same pixels/look; check tool now 0 issues on both. No alt/sitemap/link fixes were needed.
+2026-12-09 | JOB 2 | Nicol typed "Yes" to both PR #2s (10:56 PM SGT). Project run did not merge (runs never merge); Juno to check and merge.
