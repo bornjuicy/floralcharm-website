@@ -23,7 +23,7 @@ E. Update THIS file only on the `project-notes` branch (push it): the waiting li
    merged, BLOCKED with the reason), and 1 to 3 dated Memory lines.
 
 ## Waiting for Nicol's yes (the project keeps this list current; Juno merges after her yes)
-- both repos | PR #1 | adds tools/check-site.mjs | nothing visible
+(none: PR #1 merged 9 Dec)
 
 ## Questions for Juno (the project writes here; Juno answers here)
 (none yet)
@@ -42,11 +42,11 @@ E. Update THIS file only on the `project-notes` branch (push it): the waiting li
 7. When done, put 1 to 3 dated lines under "Notes for PROJECT-NOTES" in the PR body; Juno copies them into the Memory section below.
 
 ## Job queue (do the first job marked READY that has no PR yet, in BOTH repos in one run: one PR per repo)
-- JOB 1: DONE-PENDING-MERGE (PR #1 in each repo, 9 Dec; check passed by Juno). Was READY: "Site check tool" (no change to any page).
+- JOB 1: DONE (PR #1 merged into main 9 Dec on Nicol's typed "yes, merge both"). Was READY: "Site check tool" (no change to any page).
   1. Add tools/check-site.mjs (Node, no network, no new dependency beyond Node itself). It reads every .html file and reports: broken internal links and missing files; images without alt text; images over 300 KB; pages missing a <title> or meta description, or with duplicates across pages; JSON-LD blocks that do not parse as JSON; pages that exist but are not in sitemap.xml, and sitemap entries with no page; http:// links to our own domain.
   2. Run it and put the full report in the PR body (counts + the top items).
   3. Do not fix anything in this job. Only the tool file is added. The PR is safe to merge because tools/ is not linked from any page.
-- JOB 2: READY (build on the JOB 1 branch until JOB 1 is merged). For unused images: do NOT delete them; list them under Questions for Juno. "Fix what the check found": fix only the items JOB 1 reported, smallest change each (alt text that describes the real picture, compress images with no visible change, add missing pages to sitemap.xml, fix broken links). Re-run the tool: before/after counts in the PR body.
+- JOB 2: READY (JOB 1 is merged: branch from main). For unused images: do NOT delete them; list them under Questions for Juno. "Fix what the check found": fix only the items JOB 1 reported, smallest change each (alt text that describes the real picture, compress images with no visible change, add missing pages to sitemap.xml, fix broken links). Re-run the tool: before/after counts in the PR body.
 - JOB 3: WAITING until 28 Dec 2026, floralcharm-website only. "Takashimaya over": remove the Takashimaya booth line and its Event JSON-LD (the event ends 27 Dec). Change nothing else.
 
 ## Memory (dated, newest last)
