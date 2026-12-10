@@ -3,6 +3,14 @@
 This branch (`project-notes`) holds the notes only. It is never merged into main.
 main = the LIVE website (GitHub Pages). A push to main publishes it to the public.
 
+## SHOW NICOL: pictures every run (Nicol 10 Dec 2026, standing, LAST step of every run)
+Nicol: "It's just schedule and full of words. I have no pictures... to see what's going on." Words alone are not a report.
+1. Every run that changes anything a person can see leaves PICTURES: 1-4 screenshots (PNG/JPG, under 500 KB each) or one short clip/GIF (under 10 s, under 5 MB) in `show/YYYY-MM-DD/HHMM-<what>.<ext>`. A change gets BEFORE and AFTER.
+2. Pages, sites, games, boards: headless Chromium (Playwright) at phone 390x844 AND desktop 1440x900, real data, fresh load. Videos, renders, art: one contact sheet of 4-6 frames. Firmware/screens: a simulator or emulator capture; if there is none, say so.
+3. Add ONE line at the top of `show/SHOW.md`: `YYYY-MM-DD HH:MM SGT | job | one plain sentence a non-coder understands | file(s)`. Code-only work with nothing to see: write `no picture: code only (<why>)`. Never skip the line.
+4. Never in a picture: keys, passwords, personal data, money figures, CCTV. 18+ art: the safe-for-work crop only.
+5. Home Juno collects `show/` from every project every 2 h onto the HQ page's Pictures tab, so Nicol sees all projects in one place.
+
 ## AUTOMATION (Nicol 9 Dec 2026: "everything runs by itself", no back-and-forth). This section wins over older lines.
 
 This file is the brain. The scheduled task only says "read PROJECT-NOTES.md and follow it". Juno (Home) steers by
