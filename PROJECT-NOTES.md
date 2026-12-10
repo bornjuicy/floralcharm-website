@@ -11,6 +11,8 @@ Nicol: "It's just schedule and full of words. I have no pictures... to see what'
 4. Never in a picture: keys, passwords, personal data, money figures, CCTV. 18+ art: the safe-for-work crop only.
 5. Home Juno collects `show/` from every project every 2 h onto the HQ page's Pictures tab, so Nicol sees all projects in one place.
 
+6b. PLAIN WORDS (Nicol 10 Dec, 4:40pm: "They keep showing files like R9... which I honestly don't know what is it, and I need to click on it. So I want pictures"): the SHOW.md sentence, picture file names, PR titles and every report line say what a person SEES in everyday words ("New Christmas bouquet video, first 3 seconds", "Gift screen opening, 6 steps"). Never codes, job numbers, version or file names (r9, job3, v146, .scad) in what Nicol reads. The picture itself is the report: put the most telling picture first.
+
 ## AUTOMATION (Nicol 9 Dec 2026: "everything runs by itself", no back-and-forth). This section wins over older lines.
 
 This file is the brain. The scheduled task only says "read PROJECT-NOTES.md and follow it". Juno (Home) steers by
