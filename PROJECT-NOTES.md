@@ -12,6 +12,7 @@ Nicol: "It's just schedule and full of words. I have no pictures... to see what'
 5. Home Juno collects `show/` from every project every 2 h onto the HQ page's Pictures tab, so Nicol sees all projects in one place.
 
 6b. PLAIN WORDS (Nicol 10 Dec, 4:40pm: "They keep showing files like R9... which I honestly don't know what is it, and I need to click on it. So I want pictures"): the SHOW.md sentence, picture file names, PR titles and every report line say what a person SEES in everyday words ("New Christmas bouquet video, first 3 seconds", "Gift screen opening, 6 steps"). Never codes, job numbers, version or file names (r9, job3, v146, .scad) in what Nicol reads. The picture itself is the report: put the most telling picture first.
+6c. SEEN CHECK (Nicol 10 Dec, ~7:45pm: "Yes, add it"): at the start of every run, read "Questions for Juno". Under every ANSWER that has no SEEN line yet, add ONE line right below it: `  SEEN (YYYY-MM-DD HH:MM SGT): <what you will do with it, in a few plain words>`, then follow the answer in this run or put it in a READY job. Never edit or delete the answer itself. If an answer is unclear, say so in the SEEN line and keep the safest choice. HQ Watch flags any answer still without a SEEN line 24 h after it was written, so an answer can never sit unread.
 
 ## AUTOMATION (Nicol 9 Dec 2026: "everything runs by itself", no back-and-forth). This section wins over older lines.
 
