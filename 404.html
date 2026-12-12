@@ -29,7 +29,7 @@ try{calm=localStorage.getItem('fc4-calm')==='1'}catch(e){}if(calm)c+=' calm';
 r.setAttribute('data-hero','a');
 /* live 3D only where it will run well: WebGL 2, not a low-memory or data-saver device. Everyone else gets the pre-rendered loop. */
 var ok=!!w.WebGL2RenderingContext;   /* cheap check only: a real graphics context is opened later, after the first paint; if that fails the loop takes over */
-var weak=false;try{var n=navigator;weak=(n.deviceMemory&&n.deviceMemory<4)||(n.hardwareConcurrency&&n.hardwareConcurrency<4)||(n.connection&&n.connection.saveData)}catch(e){}
+var weak=false;try{var n=navigator,apple=/Apple/.test(n.vendor||'');weak=(n.deviceMemory&&n.deviceMemory<4)||(!apple&&n.hardwareConcurrency&&n.hardwareConcurrency<4)||(n.connection&&n.connection.saveData)}catch(e){}   /* Safari (every iPhone and iPad browser) always reports 2 cores for privacy, so the core count is not read there (fix 12 Dec 2026: iPhones were getting the loop, no scroll bloom) */
 if(/[?&]loop=1/.test(location.search))weak=true;
 if(ok)c+=' glok';if(ok&&!weak&&!rm){c+=' glc';if(!calm)c+=' gl'}   /* glc: this device can run the live 3D (kept when the visitor has switched motion off, so switching it back on brings the 3D back without a reload) */
 if(!calm&&w.innerHeight>=540)c+=' gp';   /* the collection galleries hold the screen (decided here, before the page is laid out, so nothing is laid out twice) */
