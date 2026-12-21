@@ -169,7 +169,7 @@ def footer():
     fl = "".join(f'<a href="/{s}/">{FOOT_NAMES[s]}</a>' for s, _ in PAGES)
     return f'''<footer>
   <div class="wrap">
-    <nav class="fl" aria-label="Flower guides"><a href="/">Floral Charm home</a>{fl}<span>Sister brand: <a href="https://bornjuicy.sg/">Born Juicy</a>, fruit tea &amp; cold-pressed juice</span></nav>
+    <nav class="fl" aria-label="Flower guides"><a href="/">Floral Charm home</a>{fl}<a href="/guides/">Flower guides</a><span>Sister brand: <a href="https://bornjuicy.sg/">Born Juicy</a>, fruit tea &amp; cold-pressed juice</span></nav>
     <span>© 2026 Floral Charm · Singapore florist</span>
     <span class="co">Floral Charm is a brand of <a href="https://bornjuicy.sg/">Born Juicy Pte Ltd</a>.</span>
     <span>WhatsApp +65 8494 1446 · contact@bornjuicy.sg</span>
@@ -184,18 +184,28 @@ def footer():
   </div>
 </div>'''
 
+def faq_section(p):
+    return f'''<section class="sec band blush" aria-labelledby="faq-h"><div class="wrap">
+  <p class="eyebrow rv">Questions</p>
+  <h2 class="h2 rv" id="faq-h" style="--i:1">{p["faq_h"]}</h2>
+  {faq_html(p["faq"])}
+</div></section>'''
+
 def page(p):
     url = f"{SITE}/{p['slug']}/"
+    parents = p.get("parents", [])  # [(name, href)] between home and this page, e.g. the guides hub
+    crumbs_ld = [{"@type": "ListItem", "position": 1, "name": "Floral Charm", "item": SITE + "/"}]
+    crumbs_ld += [{"@type": "ListItem", "position": i + 2, "name": n, "item": SITE + h} for i, (n, h) in enumerate(parents)]
+    crumbs_ld.append({"@type": "ListItem", "position": len(parents) + 2, "name": html.unescape(p["crumb"]), "item": url})
+    date = p.get("date", "2026-12-21")
     faq_ld = {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in p["faq"]]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in p.get("faq", [])]}
     graph = [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p["title"], "description": p["desc"], "inLanguage": "en-SG",
          "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#florist"}, "breadcrumb": {"@id": url + "#breadcrumb"},
-         "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + p["f1"]["src"]}, "dateModified": "2026-12-21"},
-        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Floral Charm", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": html.unescape(p["crumb"]), "item": url}]},
-        faq_ld,
+         "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + p["f1"]["src"]}, "dateModified": date},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": crumbs_ld},
+    ] + ([faq_ld] if p.get("faq") else []) + [
         FLORIST,
     ] + p.get("extra_ld", [])
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
@@ -234,7 +244,7 @@ def page(p):
 <section class="phero" aria-labelledby="page-h">
   <div class="wrap">
     <div>
-      <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Floral Charm</a></li><li aria-current="page">{p["crumb"]}</li></ol>
+      <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Floral Charm</a></li>{"".join(f'<li><a href="{h}">{n}</a></li>' for n, h in parents)}<li aria-current="page">{p["crumb"]}</li></ol>
       <p class="eyebrow" style="margin-top:22px">{p["eyebrow"]}</p>
       <h1 class="h1" id="page-h">{p["h1"]} <em>{p["h1_em"]}</em></h1>
       <p class="lede">{p["lede"]}</p>
@@ -245,11 +255,7 @@ def page(p):
   </div>
 </section>
 {p["body"]}
-<section class="sec band blush" aria-labelledby="faq-h"><div class="wrap">
-  <p class="eyebrow rv">Questions</p>
-  <h2 class="h2 rv" id="faq-h" style="--i:1">{p["faq_h"]}</h2>
-  {faq_html(p["faq"])}
-</div></section>
+{faq_section(p) if p.get("faq") else ""}
 {related(p["slug"], p["related"])}
 {visit(p["wa"])}
 </main>
@@ -562,6 +568,143 @@ P.append(dict(
                    {"@type": "Offer", "name": "Islandwide delivery", "price": FEE_ISLAND + ".00", "priceCurrency": "SGD"},
                    {"@type": "Offer", "name": "Delivery to " + FAR_AREAS, "price": FEE_FAR + ".00", "priceCurrency": "SGD"}]}],
 ))
+
+# ---------------------------------------------------------------- weekly guide articles (FC SEO helper, from 28 Dec 2026)
+# Brief: BornJuicy-HQ/sites/SEO-HELPER-BRIEF.md job 4. Each answers one real search question, 500-800 words,
+# links to the matching keyword page, goes live only on Nicol's typed yes. Plan: BornJuicy-HQ/sites/FC-GUIDES-PLAN.md.
+# Cultural notes are common Singapore custom, written plainly; no prices other than the delivery fee.
+GUIDES = ("Flower guides", "/guides/")
+CNY_SLUG = "guides/chinese-new-year-flowers-singapore"
+CNY_URL = f"{SITE}/{CNY_SLUG}/"
+CNY_DATE = "2026-12-28"
+CNY_WA = "Hi Floral Charm! I'd like Chinese New Year flowers. Date:  Colours:  Delivery area: "
+CNY_TITLE = "CNY Flowers Singapore 2027: What to Give | Floral Charm"
+CNY_DESC = "Chinese New Year 2027 is on 6 Feb. Which CNY flowers mean luck and wealth, what to avoid, and gifts that still look fresh on the 15th day."
+R_CNY = ("/" + CNY_SLUG + "/", "Chinese New Year flowers", "What to give for CNY 2027, and what to avoid.")
+
+P.append(dict(
+    slug=CNY_SLUG, crumb="Chinese New Year flowers", parents=[GUIDES], date=CNY_DATE,
+    title=CNY_TITLE,
+    og_title="Chinese New Year flowers in Singapore: what to give in 2027 · Floral Charm",
+    desc=CNY_DESC,
+    eyebrow="Flower guide · Chinese New Year 2027",
+    h1="Chinese New Year flowers in Singapore,", h1_em="what to give in 2027.",
+    lede="Chinese New Year 2027 falls on Saturday, 6 February. Here is what each CNY flower means, what to avoid, and how to choose a gift that still looks good on the fifteenth day.",
+    wa=CNY_WA,
+    cta="Ask about CNY flowers", ghost=("#meanings", "Read the guide"),
+    chips=["CNY · 6 Feb 2027", "Made to order", "Corporate quote in 1 working day"],
+    f1=OWN["sig1"], f2=ref_img("preserved-06", "four red preserved rose heads in a small white gift box", 1180),
+    body=f'''<section class="sec band" aria-labelledby="when-h"><div class="wrap split">
+  <div><p class="eyebrow rv">01 · The dates</p><h2 class="h2 rv" id="when-h" style="--i:1">When is <em>CNY 2027?</em></h2></div>
+  <div class="prose rv" style="--i:2">
+    <p>The Year of the Goat begins on <strong>Saturday, 6 February 2027</strong>. Celebrations last fifteen days and end on Chap Goh Mei, <strong>Saturday, 20 February</strong>.</p>
+    <p>Most people in Singapore send flowers in the week before the first day, so the gift is on the table when relatives come to visit. Companies usually order client and team gifts earlier, in January, so they arrive before the office closes for the holidays.</p>
+  </div>
+</div></section>
+<section class="sec dark" id="meanings" aria-labelledby="mean-h"><div class="wrap">
+  <p class="eyebrow rv">02 · What the flowers mean</p>
+  <h2 class="h2 rv" id="mean-h" style="--i:1">Flowers that carry <em>good wishes.</em></h2>
+  <p class="lede rv" style="--i:2">Each traditional CNY flower stands for something. These are the ones you will see in Singapore homes and offices.</p>
+  <ul class="blist rv" style="--i:3">
+    <li><b>Pussy willow</b><span>Soft silver buds that look like little coins. A wish for growth and prosperity, and a favourite in living rooms.</span></li>
+    <li><b>Orchids</b><span>Wealth, good fortune and refinement. Moth orchids are a classic choice for offices and reception desks.</span></li>
+    <li><b>Peach blossom</b><span>Romance and a long life. Often chosen by couples and for anyone hoping to meet someone.</span></li>
+    <li><b>Plum blossom</b><span>Strength and hope, because it blooms at the end of winter before almost anything else.</span></li>
+    <li><b>Chrysanthemums, in yellow or gold</b><span>Long life and gold. Choose warm colours; white chrysanthemums are linked to funerals.</span></li>
+    <li><b>Red and gold roses</b><span>Red is the colour of luck and joy at New Year, and gold stands for wealth. A red bouquet is always welcome.</span></li>
+  </ul>
+</div></section>
+<section class="sec band" aria-labelledby="avoid-h"><div class="wrap split">
+  <div><p class="eyebrow rv">03 · What to avoid</p><h2 class="h2 rv" id="avoid-h" style="--i:1">Small things <em>people notice.</em></h2></div>
+  <div class="prose rv" style="--i:2">
+    <p><strong>All-white or black wrapping.</strong> White and black are mourning colours. Wrap in red, pink, gold or cream instead.</p>
+    <p><strong>Four of anything.</strong> The word for four sounds like the word for death in Mandarin and Cantonese. Eight sounds like prosperity, so 8 stems or 8 roses is a happy number.</p>
+    <p><strong>Flowers that fade halfway.</strong> Fresh flowers last about a week, so a bouquet sent before the first day can look tired long before Chap Goh Mei. If you are sending early, or to an office that closes for the holidays, choose something that keeps.</p>
+  </div>
+</div></section>
+<section class="sec band blush" aria-labelledby="keep-h"><div class="wrap split">
+  <div><p class="eyebrow rv">04 · Gifts that last all fifteen days</p><h2 class="h2 rv" id="keep-h" style="--i:1">Still perfect <em>on day fifteen.</em></h2></div>
+  <div class="prose rv" style="--i:2">
+    <p>This is why preserved and soap flowers have become popular CNY gifts. <strong>Preserved roses</strong> are real roses that need no water and keep their colour for many months indoors, often a year or more. <strong>Soap roses</strong> keep their shape and colour for many months when kept dry. Both look the same on day fifteen as on day one, and long after.</p>
+    <p>In our Geylang Bahru studio we make <a href="/preserved-flowers-singapore/">preserved roses in acrylic cases and gift boxes</a>, soap-flower bouquets and hand-glazed ceramic blossoms, each made to order in your colours. For New Year, ask for red, gold, blush or a mix, and tell us if you would like 8 roses.</p>
+    <p>Every piece arrives gift-ready with a card. Send your date and colours on WhatsApp and we will send you the design and price before you pay.</p>
+  </div>
+</div>
+<div class="wrap">{strip([("Red roses, from our studio", OWN["sig1"]),
+          ("Preserved", ref_img("preserved-06", "four red preserved rose heads in a small white gift box", 1180)),
+          ("Soap", ref_img("soap-03", "blush and white soap roses with baby's breath in a white quilted pot", 1028)),
+          ("Ceramic", ref_img("ceramic-02", "blush-pink porcelain roses with gold-leaf flecks and sage-green leaves on a white openwork ceramic piece", 875))])}</div>
+</section>
+<section class="sec band" aria-labelledby="corp-h"><div class="wrap split">
+  <div><p class="eyebrow rv">05 · For clients and teams</p><h2 class="h2 rv" id="corp-h" style="--i:1">CNY gifts <em>for the office.</em></h2></div>
+  <div class="prose rv" style="--i:2">
+    <p>A keepsake that sits on a client's desk for months does more than a hamper that is gone in a day. For corporate CNY orders, send us your company, how many gifts, your colours and the delivery date. We reply within 1 working day with options at 2 to 3 price points, and repeat accounts get one monthly invoice.</p>
+    <p>See <a href="/corporate-flowers-singapore/">corporate flowers</a> for reception flowers and event displays too. Drinks for the same event? Our sister brand <a href="https://bornjuicy.sg/corporate-gifts-singapore/">Born Juicy</a> makes corporate drinks and gifts.</p>
+  </div>
+</div></section>
+<section class="sec band blush" aria-labelledby="how-h"><div class="wrap">
+  <p class="eyebrow rv">06 · How to order</p>
+  <h2 class="h2 rv" id="how-h" style="--i:1">Book your date <em>early.</em></h2>
+  {steps([("Pick the flowers", "A design from our collections, or a photo, a colour or a number of roses."),
+          ("Send the details", "On WhatsApp: the date, the delivery address and your card message."),
+          ("Confirm", "We send the final design and price. Pay to lock in your date."),
+          ("Delivery", f"S${FEE_ISLAND} islandwide, on the date and at the time you ask for.")])}
+  <p class="fine">Delivery fees for every area are on our <a class="txt-link" href="/flower-delivery-singapore/">flower delivery</a> page.</p>
+</div></section>''',
+    faq_h="CNY flowers, <em>answered.</em>",
+    faq=[
+        ("When is Chinese New Year 2027?", "Saturday, 6 February 2027, the start of the Year of the Goat. The fifteen days of celebration end on Chap Goh Mei, Saturday, 20 February 2027."),
+        ("Which flowers are lucky for Chinese New Year?", "Pussy willow for growth and prosperity, orchids for wealth and good fortune, peach blossom for romance and long life, plum blossom for strength and hope, and yellow or gold chrysanthemums for long life. Red and gold roses stand for luck and wealth."),
+        ("Which colours should I avoid for CNY flowers?", "All-white or black flowers and wrapping, because they are mourning colours. Red, pink, gold and cream are good choices."),
+        ("How many roses should I give for Chinese New Year?", "Avoid four, which sounds like the word for death. Eight sounds like prosperity, so 8 roses or 8 stems is a happy number."),
+        ("Do preserved flowers last through Chinese New Year?", "Yes. Preserved roses need no water and keep for many months indoors, often a year or more, so they look the same on the fifteenth day as on the first."),
+        ("Can you do corporate CNY gifts?", "Yes. Send your company, how many gifts, your colours and the date on WhatsApp. We reply within 1 working day with options at 2 to 3 price points."),
+    ],
+    related=[R_CORP, R_PRES, R_DEL],
+    extra_ld=[{"@type": "Article", "@id": CNY_URL + "#article", "headline": "Chinese New Year flowers in Singapore: what to give in 2027",
+               "description": CNY_DESC, "inLanguage": "en-SG", "mainEntityOfPage": {"@id": CNY_URL + "#webpage"},
+               "image": [SITE + "/media/sig1-880.webp"], "datePublished": CNY_DATE, "dateModified": CNY_DATE,
+               "author": {"@type": "Organization", "name": "Floral Charm", "url": SITE + "/"},
+               "publisher": {"@id": SITE + "/#florist"}}],
+))
+
+P.append(dict(
+    slug="guides", crumb="Flower guides", date=CNY_DATE,
+    title="Flower Guides Singapore | Floral Charm",
+    og_title="Flower guides from a Singapore florist · Floral Charm",
+    desc="Plain answers from our Singapore flower studio: what to give for Chinese New Year, preserved vs soap flowers, delivery, corporate gifts and more.",
+    eyebrow="Flower guides",
+    h1="Flower guides from our studio,", h1_em="plain answers.",
+    lede="Questions people ask us every week, answered by the people who make the flowers. A new guide every week.",
+    wa=GEN_WA,
+    cta="Ask us anything", ghost=("#latest", "Read the guides"),
+    chips=["Made in Singapore", "Made to order", "Same-day delivery available"],
+    f1=OWN["sig1"], f2=OWN["sig2"],
+    body=f'''<section class="sec band" id="latest" aria-labelledby="new-h"><div class="wrap">
+  <p class="eyebrow rv">Latest guide</p>
+  <h2 class="h2 rv" id="new-h" style="--i:1">New <em>this week.</em></h2>
+  <div class="cards c2 rv" style="--i:2">
+    {make_card("Chinese New Year flowers in Singapore", "CNY 2027 is on 6 February. What each flower means, what to avoid, and gifts that still look fresh on the fifteenth day.", "/" + CNY_SLUG + "/", "Read the CNY guide")}
+  </div>
+</div></section>
+<section class="sec band blush" aria-labelledby="buy-h"><div class="wrap">
+  <p class="eyebrow rv">Buying guides</p>
+  <h2 class="h2 rv" id="buy-h" style="--i:1">Choosing <em>the right flowers.</em></h2>
+  <div class="cards c3 rv" style="--i:2">
+    {make_card("Preserved flowers", "Real roses in acrylic cases and gift boxes. No water, and they keep for many months.", "/preserved-flowers-singapore/", "Read more")}
+    {make_card("Soap, crochet &amp; ceramic", "Handmade flowers that never wilt, and how they differ.", "/soap-crochet-ceramic-flowers-singapore/", "Read more")}
+    {make_card("Flower delivery", f"S${FEE_ISLAND} islandwide, on the date and at the time you ask for.", "/flower-delivery-singapore/", "Read more")}
+    {make_card("Corporate flowers", "Reception flowers, event displays and client gifts. Quote in 1 working day.", "/corporate-flowers-singapore/", "Read more")}
+    {make_card("Valentine's Day 2027", "Ten preserved and soap designs for 14 February, by pre-order.", "/valentines-day-flowers-singapore/", "Read more")}
+  </div>
+</div></section>''',
+    related=[R_CNY, R_PRES, R_DEL],
+    extra_ld=[{"@type": "CollectionPage", "@id": SITE + "/guides/#collection", "name": "Flower guides", "url": SITE + "/guides/",
+               "hasPart": [{"@id": CNY_URL + "#article"}]}],
+))
+
+# Corporate page points to the CNY guide (instead of the homepage collections link).
+next(p for p in P if p["slug"] == "corporate-flowers-singapore")["related"] = [R_PRES, R_HAND, R_CNY]
 
 for p in P:
     os.makedirs(os.path.join(ROOT, p["slug"]), exist_ok=True)

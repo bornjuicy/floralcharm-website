@@ -71,7 +71,9 @@ rating = rating.group(1) if rating else None
 review_n = re.search(r"(\d+) Carousell reviews", home_text)
 review_n = review_n.group(1) if review_n else None
 
-pages = sorted(glob.glob(os.path.join(ROOT, "*-singapore", "index.html")))
+pages = sorted(glob.glob(os.path.join(ROOT, "*-singapore", "index.html"))
+               + glob.glob(os.path.join(ROOT, "guides", "index.html"))
+               + glob.glob(os.path.join(ROOT, "guides", "*", "index.html")))  # weekly guide articles (from 28 Dec 2026)
 if not pages:
     sys.exit("FAIL: no guide pages found under " + ROOT)
 
