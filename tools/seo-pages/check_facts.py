@@ -8,6 +8,12 @@ import glob, html, json, os, re, sys
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", ".."))
 problems, notes = [], []
 
+# Delivery fees are not on the homepage; they come from Nicol (21 Dec 2026): "for delivery we charge $25 island wide and
+# additional $10 for town/sentosa/tuas kind of area. Delivery includes specific date and time request."
+# These are the only S$ amounts a guide page may show besides homepage prices; the delivery page must show all three.
+DELIVERY_FEES = {"25": "islandwide", "10": "town/CBD, Sentosa, Tuas top-up", "35": "town/CBD, Sentosa, Tuas total"}
+DELIVERY_PAGE = "flower-delivery-singapore/index.html"
+
 def read(p):
     with open(p, encoding="utf-8") as f:
         return f.read()
@@ -125,7 +131,17 @@ for p in pages:
                 problems.append(f"{rel}: closure '{m.group(0)}' differs from the homepage ({want})")
 
     # 5. prices: every S$ amount is a homepage price; every priced menu item matches its homepage price
-    page_prices = re.findall(r"S\$\s?(\d+(?:\.\d\d)?)", txt)
+    page_prices = [v for v in re.findall(r"S\$\s?(\d+(?:\.\d\d)?)", txt) if v not in DELIVERY_FEES]
+    if rel == DELIVERY_PAGE:
+        for v in DELIVERY_FEES:
+            if f"S${v}" not in txt:
+                problems.append(f"{rel}: delivery fee S${v} ({DELIVERY_FEES[v]}) not shown")
+        for n in nodes:
+            for o in n.get("offers", []) if n.get("@type") == "Service" else []:
+                if o.get("price", "").split(".")[0] not in ("25", "35"):
+                    problems.append(f"{rel}: Service offer price {o.get('price')} is not a delivery fee (25 or 35)")
+    for bad in re.findall(r"free deliver\w*|\b2[- ]hour deliver\w*|two[- ]hour deliver\w*", txt, re.I):
+        problems.append(f"{rel}: '{bad}' is not an owner-stated delivery fact")
     if not prices and page_prices:
         problems.append(f"{rel}: shows prices {sorted(set(page_prices))} but the homepage JSON-LD has no menu prices")
     for v in set(page_prices):

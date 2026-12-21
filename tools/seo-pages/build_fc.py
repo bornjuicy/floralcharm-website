@@ -21,13 +21,21 @@ PAGES = [
     ("corporate-flowers-singapore", "Corporate"),
     ("valentines-day-flowers-singapore", "Valentine's"),
     ("soap-crochet-ceramic-flowers-singapore", "Soap, crochet, ceramic"),
+    ("flower-delivery-singapore", "Delivery"),
 ]
 FOOT_NAMES = {
     "preserved-flowers-singapore": "Preserved flowers",
     "corporate-flowers-singapore": "Corporate flowers",
     "valentines-day-flowers-singapore": "Valentine's Day flowers",
     "soap-crochet-ceramic-flowers-singapore": "Soap, crochet &amp; ceramic flowers",
+    "flower-delivery-singapore": "Flower delivery",
 }
+
+# Delivery fees: Nicol, 21 Dec 2026 ("for delivery we charge $25 island wide and additional $10 for town/sentosa/tuas
+# kind of area. Delivery includes specific date and time request."). check_facts.py allows only these amounts besides
+# homepage prices.
+FEE_ISLAND, FEE_EXTRA, FEE_FAR = "25", "10", "35"
+FAR_AREAS = "town/CBD, Sentosa, Tuas and similar areas"
 
 FLORIST = {
     "@type": "Florist", "@id": SITE + "/#florist", "name": "Floral Charm", "url": SITE + "/",
@@ -125,7 +133,7 @@ def visit(msg):
     <div class="facts">
       <div class="fact"><h3>Studio</h3><p>68 Geylang Bahru #01-3233, Singapore 330068 · visits by appointment</p></div>
       <div class="fact"><h3>WhatsApp</h3><p><a href="{wa(GEN_WA)}" target="_blank" rel="noopener">+65 8494 1446</a> · same-day delivery available</p></div>
-      <div class="fact"><h3>Delivery</h3><p>Across Singapore, arranged on WhatsApp</p></div>
+      <div class="fact"><h3>Delivery</h3><p>Across Singapore, arranged on WhatsApp · <a href="/flower-delivery-singapore/">delivery fees</a></p></div>
       <div class="fact"><h3>Email</h3><p>contact@bornjuicy.sg</p></div>
       <a class="wa" href="{wa(msg)}" target="_blank" rel="noopener">{WA_ICON}Order on WhatsApp</a>
     </div>
@@ -474,6 +482,85 @@ P.append(dict(
         ("Can you make my own design?", "Yes. Every piece is made to order in your colours. Send a photo or an idea on WhatsApp and we quote your design."),
     ],
     related=[R_PRES, R_VAL, R_CORP],
+))
+
+R_DEL = ("/flower-delivery-singapore/", "Flower delivery", "S$" + FEE_ISLAND + " islandwide, on the date and time you pick.")
+
+DEL_URL = SITE + "/flower-delivery-singapore/"
+DEL_WA = "Hi Floral Charm! I'd like flowers delivered. Date:  Time:  Delivery area: "
+
+def fee_table():
+    return f'''<table class="fees rv" style="--i:2">
+    <caption class="sr">Floral Charm delivery fees in Singapore</caption>
+    <thead><tr><th scope="col">Where it's going</th><th scope="col">Delivery fee</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Islandwide<small>Most addresses in Singapore</small></th><td class="amt">S${FEE_ISLAND}</td></tr>
+      <tr><th scope="row">Town/CBD, Sentosa, Tuas<small>and similar areas: S${FEE_ISLAND} plus S${FEE_EXTRA}</small></th><td class="amt">S${FEE_FAR}</td></tr>
+      <tr><th scope="row">Your date and time<small>Ask for a specific day and time</small></th><td class="amt inc">Included</td></tr>
+    </tbody>
+  </table>'''
+
+def make_card(title, text, href=None, label=None):
+    link = f'<p><a class="txt-link" href="{href}">{label}</a></p>' if href else ""
+    return f'<div class="card"><h3>{title}</h3><p>{text}</p>{link}</div>'
+
+P.append(dict(
+    slug="flower-delivery-singapore", crumb="Flower delivery",
+    title="Flower Delivery Singapore | Islandwide S$25 | Floral Charm",
+    og_title="Flower delivery in Singapore, S$25 islandwide · Floral Charm",
+    desc=f"Flower delivery in Singapore: S${FEE_ISLAND} islandwide, S${FEE_FAR} to town/CBD, Sentosa and Tuas. Pick your date and time. Preserved, soap and fresh flowers.",
+    eyebrow="Delivery across Singapore",
+    h1="Flower delivery in Singapore,", h1_em=f"S${FEE_ISLAND} islandwide.",
+    lede="Preserved, soap, crochet, ceramic and fresh flowers, made in our Geylang Bahru studio and delivered on the day and at the time you ask for.",
+    wa=DEL_WA,
+    cta="Order for delivery", ghost=("#fees", "See delivery fees"),
+    chips=[RATING, f"S${FEE_ISLAND} islandwide", "Your date &amp; time"],
+    f1=OWN["sig1"], f2=OWN["sig2"],
+    body=f'''<section class="sec band" id="fees" aria-labelledby="fee-h"><div class="wrap">
+  <p class="eyebrow rv">Delivery fees</p>
+  <h2 class="h2 rv" id="fee-h" style="--i:1">What delivery <em>costs.</em></h2>
+  {fee_table()}
+  <p class="fine">Not sure which fee your address falls under? Send it to us on WhatsApp and we'll tell you before you pay.</p>
+</div></section>
+<section class="sec band blush" aria-labelledby="what-h"><div class="wrap">
+  <p class="eyebrow rv">What we deliver</p>
+  <h2 class="h2 rv" id="what-h" style="--i:1">Everything we make <em>travels.</em></h2>
+  <div class="cards c3 rv" style="--i:2">
+    {make_card("Fresh bouquets", "For birthdays and events. Fresh flowers last about a week with fresh water every day or two.")}
+    {make_card("Preserved flowers", "Real roses in acrylic cases and gift boxes. No water, and they keep for many months.", "/preserved-flowers-singapore/", "See preserved flowers")}
+    {make_card("Soap flowers", "Velvety soap roses with a light scent that keep their shape for months when kept dry.", "/soap-crochet-ceramic-flowers-singapore/", "See soap, crochet &amp; ceramic")}
+    {make_card("Crochet flowers", "Single stems, baskets and bouquets, made by hand. Every piece is one of a kind.")}
+    {make_card("Ceramic bouquets", "Hand-glazed blossoms in soft pastels, wrapped in silk, in small, medium and large.")}
+    {make_card("Corporate gifts", "Client and team gifts, reception flowers and event displays.", "/corporate-flowers-singapore/", "See corporate flowers")}
+  </div>
+  <p class="fine">Every piece is made to order, so the price depends on the design. Browse the <a class="txt-link" href="/#collections">collections</a> and we'll quote yours on WhatsApp.</p>
+</div></section>
+<section class="sec band" aria-labelledby="how-h"><div class="wrap">
+  <p class="eyebrow rv">How to order</p>
+  <h2 class="h2 rv" id="how-h" style="--i:1">Order in <em>four steps.</em></h2>
+  {steps([("Pick the flowers", "Choose a design from our collections, or send us a photo, a colour or just a vibe."),
+          ("Send the details", "On WhatsApp: the delivery address, the date and time you'd like, and your card message."),
+          ("Confirm", "We send the final design, the price and the delivery fee. Pay to lock in your date."),
+          ("Delivery or pickup", "We deliver on the date and at the time you asked for. Pickup from our studio can also be arranged.")])}
+  <p class="fine">Want roses? The rose builder on our <a class="txt-link" href="/#build">homepage</a> writes the WhatsApp message for you.</p>
+</div></section>''',
+    faq_h="Delivery, <em>answered.</em>",
+    faq=[
+        ("How much is flower delivery?", f"S${FEE_ISLAND} to most addresses in Singapore. Town and the CBD, Sentosa, Tuas and similar areas are S${FEE_EXTRA} more, so S${FEE_FAR}. Your date and time request is included."),
+        ("Do you deliver to Sentosa and the CBD?", f"Yes. Delivery to town and the CBD, Sentosa, Tuas and similar areas is S${FEE_FAR} (S${FEE_ISLAND} plus S${FEE_EXTRA}). If you're not sure which fee applies, send us the address on WhatsApp."),
+        ("Can I choose the delivery date and time?", "Yes. Every delivery includes a specific date and time request, at no extra cost. Tell us both when you order on WhatsApp."),
+        ("Do preserved flowers need water?", "No. Preserved flowers need no water and no care. Indoors they last many months, often a year or more."),
+        ("Can I add a card message?", "Yes. Send us your card message with your order. Every piece arrives gift-ready with a card."),
+        ("Do you deliver corporate and bulk orders?", "Yes. Send your company, what you need and the date on WhatsApp. We quote within 1 working day with options at 2–3 price points, and delivery and set-up are arranged with you. See <a class=\"txt-link\" href=\"/corporate-flowers-singapore/\">corporate flowers</a>."),
+    ],
+    related=[R_PRES, R_HAND, R_CORP],
+    extra_ld=[{"@type": "Service", "@id": DEL_URL + "#service", "name": "Flower delivery in Singapore",
+               "serviceType": "Flower delivery", "provider": {"@id": SITE + "/#florist"},
+               "areaServed": {"@type": "Country", "name": "Singapore"},
+               "description": f"Islandwide flower delivery for S${FEE_ISLAND}; S${FEE_FAR} to {FAR_AREAS}. Every delivery includes a specific date and time request.",
+               "offers": [
+                   {"@type": "Offer", "name": "Islandwide delivery", "price": FEE_ISLAND + ".00", "priceCurrency": "SGD"},
+                   {"@type": "Offer", "name": "Delivery to " + FAR_AREAS, "price": FEE_FAR + ".00", "priceCurrency": "SGD"}]}],
 ))
 
 for p in P:
