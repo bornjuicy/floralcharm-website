@@ -145,6 +145,9 @@ def nav(slug):
     for s, name in PAGES:
         cur = ' aria-current="page"' if s == slug else ""
         links.append(f'<a href="/{s}/"{cur}>{name}</a>')
+    # "Guides" tab (Nicol 22 Dec 2026): one menu item; the list of guides lives only on /guides/.
+    gcur = ' aria-current="page"' if slug == "guides" or slug.startswith("guides/") else ""
+    links.append(f'<a href="/guides/"{gcur}>Guides</a>')
     links_html = "\n      ".join(links)
     sheet = "\n  ".join(links) + f'\n  <a href="#visit">Visit</a>\n  <a class="tel2" href="{wa(GEN_WA)}" target="_blank" rel="noopener">WhatsApp +65 8494 1446</a>'
     return f'''<header class="nav" id="nav">
@@ -576,7 +579,7 @@ P.append(dict(
 GUIDES = ("Flower guides", "/guides/")
 CNY_SLUG = "guides/chinese-new-year-flowers-singapore"
 CNY_URL = f"{SITE}/{CNY_SLUG}/"
-CNY_DATE = "2026-12-28"
+CNY_DATE = "2026-12-22"  # went live 22 Dec 2026
 CNY_WA = "Hi Floral Charm! I'd like Chinese New Year flowers. Date:  Colours:  Delivery area: "
 CNY_TITLE = "CNY Flowers Singapore 2027: What to Give | Floral Charm"
 CNY_DESC = "Chinese New Year 2027 is on 6 Feb. Which CNY flowers mean luck and wealth, what to avoid, and gifts that still look fresh on the 15th day."
@@ -669,10 +672,10 @@ P.append(dict(
 ))
 
 # Guide 2 (week of 4 Jan 2027): "soap flower vs preserved flowers", which Google shows under
-# "People also search for" on our own name (21 Dec 2026). Set SVP_DATE to the real go-live day when it is merged.
+# "People also search for" on our own name (21 Dec 2026).
 SVP_SLUG = "guides/soap-flowers-vs-preserved-flowers"
 SVP_URL = f"{SITE}/{SVP_SLUG}/"
-SVP_DATE = "2027-01-04"
+SVP_DATE = "2026-12-22"  # live 22 Dec 2026 (Nicol's yes via Juno)
 SVP_TITLE = "Soap Flowers vs Preserved Flowers: Which to Choose | Floral Charm"
 SVP_DESC = "Soap flowers or preserved roses? How each is made, how long they last in Singapore's humidity, how they look and feel, and which suits your gift."
 R_SVP = ("/" + SVP_SLUG + "/", "Soap vs preserved flowers", "How they differ, how long they last, which to choose.")

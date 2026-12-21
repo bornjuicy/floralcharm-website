@@ -439,6 +439,10 @@ html.js:not(.rm):not(.calm) .bdome .r.pop{animation:bpop .55s var(--ease) backwa
 @media (min-width:900px){.vlist{grid-template-columns:repeat(5,1fr)}.bgrid{grid-template-columns:.8fr 1fr;gap:64px}.steps{grid-template-columns:repeat(4,1fr)}.steps li{padding:58px 18px 20px}.blist{grid-template-columns:1fr 1fr;gap:16px 44px}}
 @media (min-width:900px) and (max-width:1119px){.links a{font-size:12px;letter-spacing:.1em;padding:9px 9px}.brand .word{width:128px}}
 @media (min-width:900px) and (max-width:1019px){.links{gap:2px}.links a{letter-spacing:.06em;padding:9px 6px}}
+/* "Guides" tab (22 Dec 2026): one more menu link, so the links tighten where the bar is narrow and never run into the logo */
+@media (min-width:900px) and (max-width:1019px){.links a{font-size:11px;letter-spacing:.02em;padding:9px 4px}}
+@media (min-width:1020px) and (max-width:1119px){.links a{letter-spacing:.06em;padding:9px 7px}}
+@media (min-width:1120px) and (max-width:1299px){.links a{letter-spacing:.1em;padding:9px 8px}}
 .sheet{max-height:calc(100svh - 84px - env(safe-area-inset-top,0px));overflow-y:auto}
 
 /* ---------- tap petals ---------- */
@@ -462,6 +466,7 @@ html.js:not(.rm):not(.calm) .bdome .r.pop{animation:bpop .55s var(--ease) backwa
       <a href="#valentine">Valentine's</a>
       <a href="#build">Build yours</a>
       <a href="#business">Business</a>
+      <a href="/guides/">Guides</a>
       <a href="#visit">Visit</a>
     </nav>
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
@@ -479,6 +484,7 @@ html.js:not(.rm):not(.calm) .bdome .r.pop{animation:bpop .55s var(--ease) backwa
   <a href="#how">How to order</a>
   <a href="#reviews">Reviews</a>
   <a href="#business">Business</a>
+  <a href="/guides/">Guides</a>
   <a href="#visit">Visit</a>
   <button type="button" data-snd aria-pressed="true">Tap sound: on</button>
   <a class="tel2" href="https://wa.me/6584941446?text=Hi%20Floral%20Charm!%20I'd%20like%20to%20order." target="_blank" rel="noopener">WhatsApp +65 8494 1446</a>
