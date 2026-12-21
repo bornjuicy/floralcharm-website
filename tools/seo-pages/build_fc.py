@@ -668,8 +668,95 @@ P.append(dict(
                "publisher": {"@id": SITE + "/#florist"}}],
 ))
 
+# Guide 2 (week of 4 Jan 2027): "soap flower vs preserved flowers", which Google shows under
+# "People also search for" on our own name (21 Dec 2026). Set SVP_DATE to the real go-live day when it is merged.
+SVP_SLUG = "guides/soap-flowers-vs-preserved-flowers"
+SVP_URL = f"{SITE}/{SVP_SLUG}/"
+SVP_DATE = "2027-01-04"
+SVP_TITLE = "Soap Flowers vs Preserved Flowers: Which to Choose | Floral Charm"
+SVP_DESC = "Soap flowers or preserved roses? How each is made, how long they last in Singapore's humidity, how they look and feel, and which suits your gift."
+R_SVP = ("/" + SVP_SLUG + "/", "Soap vs preserved flowers", "How they differ, how long they last, which to choose.")
+
 P.append(dict(
-    slug="guides", crumb="Flower guides", date=CNY_DATE,
+    slug=SVP_SLUG, crumb="Soap vs preserved flowers", parents=[GUIDES], date=SVP_DATE,
+    title=SVP_TITLE,
+    og_title="Soap flowers vs preserved flowers: which should you choose? · Floral Charm",
+    desc=SVP_DESC,
+    eyebrow="Flower guide · soap or preserved?",
+    h1="Soap flowers vs preserved flowers,", h1_em="which to choose.",
+    lede="Both keep for months and need no water, so which one should you give? Here is how they are made, how they look and feel, how to care for them in Singapore, and which suits each occasion.",
+    wa="Hi Floral Charm! I'm choosing between soap and preserved flowers. Occasion:  Colours:  Date: ",
+    cta="Ask which suits your gift", ghost=("#compare", "Read the guide"),
+    chips=["Made in Singapore", "Made to order", "Preserved &amp; soap"],
+    f1=OWN["sig2"], f2=ref_img("soap-03", "blush and white soap roses with baby's breath in a white quilted pot", 1028),
+    body=f'''<section class="sec band" aria-labelledby="short-h"><div class="wrap split">
+  <div><p class="eyebrow rv">01 · The short answer</p><h2 class="h2 rv" id="short-h" style="--i:1">Real rose, <em>or made to look like one.</em></h2></div>
+  <div class="prose rv" style="--i:2">
+    <p><strong>Preserved roses are real roses.</strong> They are grown, cut at their best and treated so they keep their colour and soft petals without water, for many months and often a year or more indoors.</p>
+    <p><strong>Soap flowers are handmade.</strong> Each petal is shaped from thin sheets of scented soap material and built into a rose by hand. They keep their shape and colour for many months when kept dry, and they come in colours no garden grows.</p>
+    <p>Pick preserved for a keepsake that is a real rose. Pick soap for a big, bold design with a light scent.</p>
+  </div>
+</div></section>
+<section class="sec band blush" id="compare" aria-labelledby="cmp-h"><div class="wrap">
+  <p class="eyebrow rv">02 · Side by side</p>
+  <h2 class="h2 rv" id="cmp-h" style="--i:1">How they <em>compare.</em></h2>
+  <div class="cards c2 rv" style="--i:2">
+    <div class="card"><h3>Preserved</h3><dl><dt>What it is</dt><dd>A real rose, treated to keep</dd><dt>Looks</dt><dd>Exactly like a fresh rose, up close too</dd><dt>Feel</dt><dd>Soft, natural petals</dd><dt>Scent</dt><dd>Very little</dd><dt>Lasts</dt><dd>Many months, often a year or more indoors</dd><dt>Best for</dt><dd>Anniversaries, keepsakes, acrylic cases and domes</dd></dl></div>
+    <div class="card"><h3>Soap</h3><dl><dt>What it is</dt><dd>Handmade petals of scented soap material</dd><dt>Looks</dt><dd>Close to a rose, with slightly thicker petals</dd><dt>Feel</dt><dd>Velvety, rich colour</dd><dt>Scent</dt><dd>Light, fades slowly</dd><dt>Lasts</dt><dd>Many months, kept dry</dd><dt>Best for</dt><dd>Statement bouquets, hearts of 52 or 99 roses</dd></dl></div>
+  </div>
+  <p class="fine">Neither needs water. Soap flowers are decorative, not for washing.</p>
+</div>
+<div class="wrap">{strip([("Preserved, acrylic case", ref_img("preserved-03", "two blush preserved rose heads in a clear acrylic display case on a pink shelf", 1002)),
+          ("Preserved, gift box", ref_img("preserved-06", "four red preserved rose heads in a small white gift box", 1180)),
+          ("Soap, quilted pot", ref_img("soap-03", "blush and white soap roses with baby's breath in a white quilted pot", 1028)),
+          ("Soap, kraft pot", ref_img("soap-01", "pink and white soap-style roses in a small kraft pot tied with pink ribbon", 875))])}</div>
+</section>
+<section class="sec band" aria-labelledby="care-h"><div class="wrap split">
+  <div><p class="eyebrow rv">03 · Care in Singapore</p><h2 class="h2 rv" id="care-h" style="--i:1">Keep them dry, <em>keep them shaded.</em></h2></div>
+  <div class="prose rv" style="--i:2">
+    <p>Our weather is the main thing that shortens their life. Damp air softens soap petals and can make preserved petals limp, and strong sun fades both.</p>
+    <p><strong>Do:</strong> keep them in a dry or air-conditioned room, out of direct sun, and dust them now and then with a soft brush or a hair dryer on cool.</p>
+    <p><strong>Don't:</strong> water them, spray them, or put them in the bathroom, by the kitchen sink or on a sunny windowsill.</p>
+    <p>A clear acrylic case or glass dome keeps dust and humidity off, which is why many of our <a href="/preserved-flowers-singapore/">preserved flowers</a> come in one.</p>
+  </div>
+</div></section>
+<section class="sec dark" aria-labelledby="which-h"><div class="wrap">
+  <p class="eyebrow rv">04 · Which one for which gift</p>
+  <h2 class="h2 rv" id="which-h" style="--i:1">Match it <em>to the moment.</em></h2>
+  <ul class="blist rv" style="--i:2">
+    <li><b>Anniversary or proposal</b><span>Preserved. A real rose that stays on the shelf for a year or more, best in an acrylic case.</span></li>
+    <li><b>A big gesture</b><span>Soap. Our soap rose heart comes in 52 or 99 roses, and soap bouquets carry a light scent.</span></li>
+    <li><b>Valentine's Day</b><span>Either. Our ten <a href="/valentines-day-flowers-singapore/">Valentine's 2027 designs</a> are all preserved or soap, so they last long after 14 February.</span></li>
+    <li><b>Clients and teams</b><span>Either. Both sit on a desk for months with no care. See <a href="/corporate-flowers-singapore/">corporate flowers</a> for quotes in 1 working day.</span></li>
+    <li><b>Still unsure</b><span>Tell us the occasion and colours on WhatsApp and we will suggest one.</span></li>
+  </ul>
+</div></section>
+<section class="sec band blush" aria-labelledby="how-h"><div class="wrap">
+  <p class="eyebrow rv">05 · How to order</p>
+  <h2 class="h2 rv" id="how-h" style="--i:1">Made to order <em>in our studio.</em></h2>
+  <div class="prose rv" style="--i:2"><p>We make both in our Geylang Bahru studio, along with <a href="/soap-crochet-ceramic-flowers-singapore/">crochet and ceramic flowers</a>. Designs we have in stock can go out the same day; custom designs depend on availability, so tell us your date early.</p></div>
+  {steps(ORDER_STEPS)}
+  <p class="fine">Delivery fees for every area are on our <a class="txt-link" href="/flower-delivery-singapore/">flower delivery</a> page.</p>
+</div></section>''',
+    faq_h="Soap or preserved, <em>answered.</em>",
+    faq=[
+        ("Which lasts longer, soap flowers or preserved flowers?", "Both keep for many months. Preserved roses last many months indoors, often a year or more; soap flowers keep their shape and colour for many months when kept dry. Damp air and direct sun shorten the life of both."),
+        ("Are preserved flowers real?", "Yes. Preserved roses are real roses, treated so they keep their colour and soft petals without water."),
+        ("Do soap flowers smell like soap?", "They carry a light scent that fades slowly over time. Preserved roses have very little scent."),
+        ("Can you use soap flowers as soap?", "No. Soap flowers are decorative, not for washing."),
+        ("Which is cheaper, soap or preserved flowers?", "It depends on the design and the number of roses. Every piece is made to order, so ask us on WhatsApp for both and compare."),
+        ("Can I get soap or preserved flowers delivered today?", "Designs we have in stock can go out the same day. Custom designs depend on availability, so message us on WhatsApp with your date."),
+    ],
+    related=[R_PRES, R_HAND, R_VAL],
+    extra_ld=[{"@type": "Article", "@id": SVP_URL + "#article", "headline": "Soap flowers vs preserved flowers: which should you choose?",
+               "description": SVP_DESC, "inLanguage": "en-SG", "mainEntityOfPage": {"@id": SVP_URL + "#webpage"},
+               "image": [SITE + "/media/sig2-720.webp"], "datePublished": SVP_DATE, "dateModified": SVP_DATE,
+               "author": {"@type": "Organization", "name": "Floral Charm", "url": SITE + "/"},
+               "publisher": {"@id": SITE + "/#florist"}}],
+))
+
+P.append(dict(
+    slug="guides", crumb="Flower guides", date=SVP_DATE,
     title="Flower Guides Singapore | Floral Charm",
     og_title="Flower guides from a Singapore florist · Floral Charm",
     desc="Plain answers from our Singapore flower studio: what to give for Chinese New Year, preserved vs soap flowers, delivery, corporate gifts and more.",
@@ -684,6 +771,7 @@ P.append(dict(
   <p class="eyebrow rv">Latest guide</p>
   <h2 class="h2 rv" id="new-h" style="--i:1">New <em>this week.</em></h2>
   <div class="cards c2 rv" style="--i:2">
+    {make_card("Soap flowers vs preserved flowers", "Real rose or handmade? How each is made, how long it lasts in our humidity, and which suits your gift.", "/" + SVP_SLUG + "/", "Read the comparison")}
     {make_card("Chinese New Year flowers in Singapore", "CNY 2027 is on 6 February. What each flower means, what to avoid, and gifts that still look fresh on the fifteenth day.", "/" + CNY_SLUG + "/", "Read the CNY guide")}
   </div>
 </div></section>
@@ -698,10 +786,13 @@ P.append(dict(
     {make_card("Valentine's Day 2027", "Ten preserved and soap designs for 14 February, by pre-order.", "/valentines-day-flowers-singapore/", "Read more")}
   </div>
 </div></section>''',
-    related=[R_CNY, R_PRES, R_DEL],
+    related=[R_SVP, R_CNY, R_DEL],
     extra_ld=[{"@type": "CollectionPage", "@id": SITE + "/guides/#collection", "name": "Flower guides", "url": SITE + "/guides/",
-               "hasPart": [{"@id": CNY_URL + "#article"}]}],
+               "hasPart": [{"@id": SVP_URL + "#article"}, {"@id": CNY_URL + "#article"}]}],
 ))
+
+# The soap/crochet/ceramic page points to the new comparison guide.
+next(p for p in P if p["slug"] == "soap-crochet-ceramic-flowers-singapore")["related"] = [R_PRES, R_SVP, R_CORP]
 
 # Corporate page points to the CNY guide (instead of the homepage collections link).
 next(p for p in P if p["slug"] == "corporate-flowers-singapore")["related"] = [R_PRES, R_HAND, R_CNY]
