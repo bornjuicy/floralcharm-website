@@ -237,3 +237,18 @@ footer .fl a{padding:6px 0 2px}
 /* "Guides" tab (22 Dec 2026): one more menu link, so the links tighten and never run into the logo */
 @media (min-width:1120px) and (max-width:1279px){.links a{letter-spacing:.04em;padding:9px 6px}}
 @media (min-width:1280px){.links a{padding:9px 9px}}
+
+/* colour lux, 23 Dec 2026 (Nicol chose option B, "Yes, your picks"): plum-black satin with champagne-gold text and a fine gold edge,
+   only on the main Order buttons: header, hero, phone bottom bar, and the closing Visit button on desktop (on a phone the bar carries it).
+   Every in-section button keeps its calm blush or plum, so a screen never shows more than 2 accent buttons.
+   On dark backgrounds (bottom bar, the dark menu bar after scrolling, Visit) the plum is a shade lighter and the gold edge stronger, so the button never sinks into the dark.
+   Gold #E8CFA0 on #34192A = 10.5:1, on #24111C = 11.8:1; on the dark version #3F1F31 = 9.6:1. Research: colour-lux-20261223/RESEARCH.md */
+:root{--lux-a:#34192A;--lux-b:#24111C;--lux-t:#E8CFA0;--lux-edge:rgba(217,190,134,.8)}
+.nav .wa,.phero .wa,.bar-in .wa{background:linear-gradient(180deg,var(--lux-a) 0%,var(--lux-b) 100%);color:var(--lux-t);box-shadow:inset 0 0 0 1px var(--lux-edge),0 10px 24px -14px rgba(42,20,32,.6)}
+.nav .wa:hover,.phero .wa:hover,.bar-in .wa:hover{background:linear-gradient(180deg,#3E2032 0%,#2A1420 100%);box-shadow:inset 0 0 0 1px #D9BE86,0 14px 30px -14px rgba(42,20,32,.7)}
+.bar-in .wa{background:linear-gradient(180deg,#4A2438 0%,#3F1F31 100%);box-shadow:inset 0 0 0 1.5px #D9BE86,0 10px 24px -14px rgba(0,0,0,.6)}
+.bar-in .wa:hover{background:linear-gradient(180deg,#552A41 0%,#46233A 100%);box-shadow:inset 0 0 0 1.5px #E8CFA0,0 14px 30px -14px rgba(0,0,0,.7)}
+.nav.solid .wa{background:linear-gradient(180deg,#4A2438 0%,#3F1F31 100%);box-shadow:inset 0 0 0 1.5px #D9BE86,0 10px 24px -14px rgba(0,0,0,.6)}
+.nav.solid .wa:hover{background:linear-gradient(180deg,#552A41 0%,#46233A 100%);box-shadow:inset 0 0 0 1.5px #E8CFA0,0 14px 30px -14px rgba(0,0,0,.7)}
+@media (min-width:900px){.visit .wa{background:linear-gradient(180deg,#4A2438 0%,#3F1F31 100%);color:var(--lux-t);box-shadow:inset 0 0 0 1.5px #D9BE86,0 12px 30px -14px rgba(0,0,0,.6)}.visit .wa:hover{background:linear-gradient(180deg,#552A41 0%,#46233A 100%);box-shadow:inset 0 0 0 1.5px #E8CFA0,0 14px 34px -14px rgba(0,0,0,.7)}}
+.chip .dot{background:#C9A86A;box-shadow:0 0 0 4px rgba(201,168,106,.22)}
