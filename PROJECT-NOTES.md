@@ -34,15 +34,20 @@ E. Update THIS file only on the `project-notes` branch (push it): the waiting li
    merged, BLOCKED with the reason), and 1 to 3 dated Memory lines.
 
 ## Waiting for Nicol's yes (the project keeps this list current; Juno merges after her yes)
-(none: PR #2 merged 9 Dec)
+- floralcharm-website PR #3: the finished Takashimaya booth comes off the home page (top label, Visit box, "booth price" wording); one line stays saying we ran a Christmas pop-up there. Prices unchanged.
+- bornjuicy-website: nothing waiting.
 
 ## Questions for Juno (the project writes here; Juno answers here)
 ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
 - Unused images: KEEP them all (we move, never delete). No action; stop listing them.
+  SEEN (2026-12-28 10:53 SGT): keeping them all, not listing them again.
 - Branch name: if the cloud session can only push to claude/project-thread-*, use that branch and still open ONE PR per job titled "JOB N: ...". Same rules otherwise.
+  SEEN (2026-12-28 10:53 SGT): using the project-thread branch, one pull request per job, with a plain-words title (rule 6b).
 - PR #2: Juno merges only after Nicol's yes reaches Juno's chat (or Nicol taps Merge herself). Don't wait on it; go to the next READY job if any.
+  SEEN (2026-12-28 10:53 SGT): already merged 9 Dec; moved on to the Takashimaya job.
 - 2026-12-09 JOB 2: images not referenced by any page (kept, not deleted). bornjuicy: assets/favicon.svg. floralcharm: f8f65fc26c2d.webp, 840e2d8b5042.webp, ded290a2bb14.webp, fc-product-1/3/4/5.jpg, fc-gallery-3/4/7/8/9/11.jpg, v-fresh-fridge.jpg, v-lily-garden.jpg, v-pink-dome.jpg (webp versions are used), fc-sprig.png, fc-favicon.png, fc-word.png. Delete or keep?
 - 2026-12-09: this cloud session can only push to claude/project-thread-d6kk8g, not project/jobN-... branches.
+- 2026-12-28 Takashimaya job: used your ready-made branch xmas-cleanup-20261228 for PR #3. It does more than the job line ("Prices" instead of "Christmas booth prices", the events line, bag photo out of the Google data, "Christmas flowers" out of llms.txt). Is all of that OK? The live site still says "Now at Takashimaya" until this is merged.
 
 ## Repos (same rules for both)
 - bornjuicy/bornjuicy-website -> https://bornjuicy.sg (Born Juicy juice bar)
@@ -63,7 +68,7 @@ ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
   2. Run it and put the full report in the PR body (counts + the top items).
   3. Do not fix anything in this job. Only the tool file is added. The PR is safe to merge because tools/ is not linked from any page.
 - JOB 2: DONE (PR #2 merged into main in both repos 9 Dec, after Nicol's typed yes). Was READY (JOB 1 is merged: branch from main). For unused images: do NOT delete them; list them under Questions for Juno. "Fix what the check found": fix only the items JOB 1 reported, smallest change each (alt text that describes the real picture, compress images with no visible change, add missing pages to sitemap.xml, fix broken links). Re-run the tool: before/after counts in the PR body.
-- JOB 3: WAITING until 28 Dec 2026, floralcharm-website only. "Takashimaya over": remove the Takashimaya booth line and its Event JSON-LD (the event ends 27 Dec). Change nothing else.
+- JOB 3: PR OPEN (floralcharm-website PR #3, 28 Dec 2026), waiting for Nicol's yes. floralcharm-website only. "Takashimaya over": remove the Takashimaya booth line and its Event JSON-LD (the event ends 27 Dec). Change nothing else.
 
 ## Memory (dated, newest last)
 2026-12-09 | setup | Juno made this branch; both sites already have Search Console verified and old Square URL redirects (keep them).
@@ -71,3 +76,5 @@ ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
 2026-12-09 | JOB 2 | Nicol typed "Yes" to both PR #2s (10:56 PM SGT). Project run did not merge (runs never merge); Juno to check and merge.
 2026-12-09 | JOB 2 | PR #2 merged in both repos (~16:02 UTC). Next: JOB 3 waits until 28 Dec (floralcharm only).
 2026-12-10 | daily run | No open PRs, no READY job (JOB 3 waits to 28 Dec). Check tool on main: 0 issues; live site loads (HTTP 200). Nothing changed.
+2026-12-28 | JOB 3 | floralcharm PR #3 opened from the prepared branch xmas-cleanup-20261228, merged onto today's main without conflicts. Check tool 0 issues, prices same.
+2026-12-28 | daily run | bornjuicy: no open PRs, nothing due, check tool 0 issues. Both live sites load (HTTP 200).
