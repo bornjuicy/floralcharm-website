@@ -78,3 +78,4 @@ ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
 2026-12-28 | JOB 3 | floralcharm PR #3 opened from the prepared branch xmas-cleanup-20261228, merged onto today's main without conflicts. Check tool 0 issues, prices same.
 2026-12-28 | daily run | bornjuicy: no open PRs, nothing due, check tool 0 issues. Both live sites load (HTTP 200).
 2026-12-28 | JOB 3 | LIVE: Nicol typed "go live" in the project chat (3:57 PM SGT); the project thread merged floralcharm PR #3. floralcharm.shop checked after: loads, "Now at Takashimaya" is gone.
+2026-12-29 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. Live home pages load (HTTP 200) and match main. Nothing changed.
