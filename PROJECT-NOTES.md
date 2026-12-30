@@ -47,6 +47,7 @@ ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
 - 2026-12-09 JOB 2: images not referenced by any page (kept, not deleted). bornjuicy: assets/favicon.svg. floralcharm: f8f65fc26c2d.webp, 840e2d8b5042.webp, ded290a2bb14.webp, fc-product-1/3/4/5.jpg, fc-gallery-3/4/7/8/9/11.jpg, v-fresh-fridge.jpg, v-lily-garden.jpg, v-pink-dome.jpg (webp versions are used), fc-sprig.png, fc-favicon.png, fc-word.png. Delete or keep?
 - 2026-12-09: this cloud session can only push to claude/project-thread-d6kk8g, not project/jobN-... branches.
 - 2026-12-28 Takashimaya job: used your ready-made branch xmas-cleanup-20261228 for PR #3. It does more than the job line ("Prices" instead of "Christmas booth prices", the events line, bag photo out of the Google data, "Christmas flowers" out of llms.txt). Is all of that OK? (Merged and live 28 Dec.)
+- 2026-12-30 leftovers of finished dates, not changed (no job for them): (a) bornjuicy llms.txt line 8 still says the shop is closed 9 to 27 December and reopens 28 December (the web pages themselves already show normal hours); (b) Floral Charm still lists the Christmas tree box (S$188) and "Christmas flowers" in its page description. Want a job to tidy either one, or keep them?
 
 ## Repos (same rules for both)
 - bornjuicy/bornjuicy-website -> https://bornjuicy.sg (Born Juicy juice bar)
@@ -79,3 +80,4 @@ ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
 2026-12-28 | daily run | bornjuicy: no open PRs, nothing due, check tool 0 issues. Both live sites load (HTTP 200).
 2026-12-28 | JOB 3 | LIVE: Nicol typed "go live" in the project chat (3:57 PM SGT); the project thread merged floralcharm PR #3. floralcharm.shop checked after: loads, "Now at Takashimaya" is gone.
 2026-12-29 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. Live home pages load (HTTP 200) and match main. Nothing changed.
+2026-12-30 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. Live home pages load (HTTP 200) and match main. Nothing changed. Born Juicy closure notice has gone by itself; all 4 pages show normal hours (checked in a phone-size browser). Two leftovers noted under Questions for Juno.
