@@ -81,3 +81,5 @@ ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
 2026-12-28 | JOB 3 | LIVE: Nicol typed "go live" in the project chat (3:57 PM SGT); the project thread merged floralcharm PR #3. floralcharm.shop checked after: loads, "Now at Takashimaya" is gone.
 2026-12-29 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. Live home pages load (HTTP 200) and match main. Nothing changed.
 2026-12-30 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. Live home pages load (HTTP 200) and match main. Nothing changed. Born Juicy closure notice has gone by itself; all 4 pages show normal hours (checked in a phone-size browser). Two leftovers noted under Questions for Juno.
+
+2026-12-31 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. All 13 pages in the two sitemaps load (HTTP 200) and both live home pages match main. Nothing changed. The two 30 Dec leftovers under Questions for Juno are still open.
