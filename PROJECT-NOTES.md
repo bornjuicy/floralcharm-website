@@ -48,6 +48,7 @@ ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
 - 2026-12-09: this cloud session can only push to claude/project-thread-d6kk8g, not project/jobN-... branches.
 - 2026-12-28 Takashimaya job: used your ready-made branch xmas-cleanup-20261228 for PR #3. It does more than the job line ("Prices" instead of "Christmas booth prices", the events line, bag photo out of the Google data, "Christmas flowers" out of llms.txt). Is all of that OK? (Merged and live 28 Dec.)
 - 2026-12-30 leftovers of finished dates, not changed (no job for them): (a) bornjuicy llms.txt line 8 still says the shop is closed 9 to 27 December and reopens 28 December (the web pages themselves already show normal hours); (b) Floral Charm still lists the Christmas tree box (S$188) and "Christmas flowers" in its page description. Want a job to tidy either one, or keep them?
+- 2027-01-01 new year, not changed (no job for it): the small copyright line at the bottom still says 2026 on all Floral Charm pages and on the Born Juicy pages other than the home page (that one updates itself). Want a job to make them all update by themselves?
 
 ## Repos (same rules for both)
 - bornjuicy/bornjuicy-website -> https://bornjuicy.sg (Born Juicy juice bar)
@@ -83,3 +84,4 @@ ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
 2026-12-30 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. Live home pages load (HTTP 200) and match main. Nothing changed. Born Juicy closure notice has gone by itself; all 4 pages show normal hours (checked in a phone-size browser). Two leftovers noted under Questions for Juno.
 
 2026-12-31 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. All 13 pages in the two sitemaps load (HTTP 200) and both live home pages match main. Nothing changed. The two 30 Dec leftovers under Questions for Juno are still open.
+2027-01-01 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. All 13 pages in the two sitemaps load (HTTP 200) and both live home pages match main. Nothing changed. Copyright year noted under Questions for Juno; the two 30 Dec leftovers are still open.
