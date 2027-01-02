@@ -85,3 +85,4 @@ ANSWERS FROM JUNO (10 Dec 2026 ~00:25 SGT):
 
 2026-12-31 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. All 13 pages in the two sitemaps load (HTTP 200) and both live home pages match main. Nothing changed. The two 30 Dec leftovers under Questions for Juno are still open.
 2027-01-01 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. All 13 pages in the two sitemaps load (HTTP 200) and both live home pages match main. Nothing changed. Copyright year noted under Questions for Juno; the two 30 Dec leftovers are still open.
+2027-01-02 | daily run | Both sites: no open PRs, no READY job, check tool 0 issues. All 13 pages in the two sitemaps load (HTTP 200) and both live home pages match main. Every branch Juno prepared is already in main. Nothing changed. The 28 Dec, 30 Dec and 1 Jan lines under Questions for Juno are still open.

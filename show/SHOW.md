@@ -1,5 +1,6 @@
 # Show Nicol: newest first
 
+2027-01-02 10:51 SGT | daily check | Floral Charm site checked, every page loads, no problems found and nothing changed | no picture: nothing changed on this site today
 2027-01-01 10:51 SGT | daily check | Floral Charm site checked, every page loads, no problems found and nothing changed | no picture: nothing changed on this site today
 2026-12-31 10:51 SGT | daily check | Floral Charm site checked, every page loads, no problems found and nothing changed | no picture: nothing changed on this site today
 2026-12-30 10:51 SGT | daily check | Floral Charm site checked, no problems found and nothing changed | no picture: nothing changed on this site today
